@@ -1,5 +1,11 @@
 const CACHE = 'gtk-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const ASSETS = [
+  '/gtk-zurich/',
+  '/gtk-zurich/index.html',
+  '/gtk-zurich/manifest.json',
+  '/gtk-zurich/icon-192.png',
+  '/gtk-zurich/icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -16,7 +22,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request).then(r => r || fetch(e.request).catch(() =>
-      caches.match('/index.html')
+      caches.match('/gtk-zurich/index.html')
     ))
   );
 });
